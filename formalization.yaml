@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Large doubling ratios for divisors of Mersenne numbers have positive density (Erdős Problem 893)"
+  description: >-
+    Let τ(m) be the number of divisors of m and f(n) = τ(2¹ − 1) + τ(2² − 1)
+    + … + τ(2ⁿ − 1). Erdős Problem 893 asks whether f(2n)/f(n) → ∞; the
+    question is open. Kovač and Luca proved that f(2n)/f(n) is unbounded.
+    This formalization proves a stronger theorem of S. Venkat (Theorem B of
+    hexagonmath.org 2611.00366): for every real R, the set of n with
+    f(2n) ≥ R·f(n) has positive lower natural density. The proof uses Bang's
+    theorem for base 2 (2^m − 1 has a primitive prime divisor for m ≥ 2,
+    m ≠ 6) to get 2^τ(m)·τ(2^j − 1) ≤ 4·τ(2^{mj} − 1), hence
+    2^τ(m)·f(x) ≤ 4·f(mx). With m = 6^i this gives
+    2^{(i+1)²}·f(n) ≤ 4·f(2^{3i}·n). So among the K = 3(3ρ + 2) doublings
+    n, 2n, …, 2^K·n some step multiplies f by at least 2^ρ, and the map
+    n ↦ 2^{t(n)}·n, whose fibres have at most K elements, puts a proportion
+    at least 1/(K·2^{K+1}) of all integers below b into the good set.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N37", "11A41"]
+
+sources:
+  - title: "Divisors of Mersenne numbers under doubling"
+    authors:
+      - "S. Venkat"
+    type: preprint
+    id: "https://doi.org/10.5281/zenodo.24148392"
+    location: "hexagonmath.org 2611.00366, 2026-11-12"
+    relationship: formalizes
+    note: >-
+      Proves the multiplier inequality f(mn) ≥ 2^{τ(m)−2}·f(n) and, as its
+      Theorem B, that {n : f(2n) > C·f(n)} has positive lower natural density
+      for every C, with an explicit constant. This entry formalizes that theorem with
+      positivity of the density only, not the constant. The preprint
+      describes itself as primarily AI-generated. The argument was also
+      re-derived independently before the preprint was found (see
+      automation).
+    author_endorsement: not-contacted
+  - title: "On the number of divisors of Mersenne numbers"
+    authors:
+      - "Vjekoslav Kovač"
+      - "Florian Luca"
+    type: preprint
+    id: "https://arxiv.org/abs/2506.04883"
+    location: "arXiv:2506.04883 (2025)"
+    relationship: background
+    note: >-
+      Proves that f(2n)/f(n) is unbounded, the variant
+      erdos_893.variants.unbounded of formal-conjectures. Venkat's theorem
+      builds on it.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #893"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/893"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/893"
+    relationship: background
+    note: >-
+      The open question (does f(2n)/f(n) tend to infinity?). This
+      formalization does not answer it.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/54914c8e4fcb429392af49d784274db329ae9feb/FormalConjectures/ErdosProblems/893.lean"
+    relationship: builds-on
+    note: >-
+      The definition Erdos893.f is copied verbatim from this file, and
+      Set.partialDensity and Set.lowerDensity from
+      FormalConjecturesForMathlib/Data/Set/Density.lean at the same commit,
+      into Erdos893MersenneDensity/Statement.lean; Challenge.lean restates
+      them in the same source form. Comparator checks that the copies are
+      the same terms. The theorem implies the proposition of
+      erdos_893.variants.unbounded in this file (the implication is not
+      part of this entry) and does not imply the open erdos_893.
+  - id: "https://github.com/SimonZakaria/erdos-893-lean"
+    relationship: builds-on
+    note: >-
+      Lean proof of the unbounded variant by Zakaria Simon (Apache-2.0).
+      Its proof of Bang's theorem for base 2 (Erdos893Proof/Zsigmondy.lean
+      at commit 8f37235927ac21d4f5807e265a333615282ecb07) is reused here as
+      Erdos893MersenneDensity/Bang2.lean, with the namespace renamed and one
+      lifting-the-exponent step rewritten with padicValNat lemmas; the file
+      header lists the changes.
+
+status:
+  scope: >-
+    Formalizes, with the definitions of formal-conjectures' Erdős Problem
+    893 file, that for every real R the set {n : R·f(n) ≤ f(2n)} has
+    positive lower natural density (Set.lowerDensity with A = Set.univ).
+    The explicit density constant of Venkat's Theorem B is not formalized.
+    The open question of Erdős Problem 893 is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Re-derived the multiplier inequality and the density argument
+        informally from a one-page brief on Erdős Problem 893. A separate
+        referee session then found Venkat's preprint, which already
+        contains both, so no new mathematics is claimed.
+      cost:
+        wall_time: "not tracked separately"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent received a one-page brief with the known results
+        (Kovač–Luca and the public Lean work) and was asked for stronger
+        statements.
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Two Lean proofs were written in parallel in a research harness with
+        a locked statement, kernel-checked verification and standard axioms
+        only: a blind attempt given only the statement (288 lines, about 15
+        minutes, 4 compile cycles) and an attempt given the brief (259
+        lines, about 20 minutes, 2 compile cycles). Both chose the
+        multiplier 6^i. This entry contains the second.
+      cost:
+        wall_time: "about 20 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Both attempts had the ported Bang theorem available as a library
+        file.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Port of the proof to this Palomar layout (Lean v4.35.0, Mathlib
+        v4.35.0, module system, Mathlib-only Challenge) and documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the mathematics or the Lean proof. The mathematics is
+    Venkat's. The human chose the problem and approved the formal statement
+    before any proving, after seeing it with an English paraphrase and its
+    edge cases. AI agents (Claude models) drafted the statement and wrote the
+    proof, and the Lean kernel checked it.
+
+fidelity:
+  divergences: >-
+    None known for the qualitative statement. f is formal-conjectures'
+    Erdos893.f, f n = ∑ k ∈ Finset.Icc 1 n, σ 0 (2^k − 1). The lower density
+    is formal-conjectures' Set.lowerDensity with A = Set.univ, the liminf over
+    b → ∞ of #(S ∩ [0, b))/b. Venkat states the condition with a strict
+    inequality f(2n) > C·f(n) and an explicit constant; the version here uses
+    ≤ and real R, which is equivalent once quantified over all R, and omits
+    the constant. f(0) = 0, so n = 0 is always in the set, which does not
+    change a density.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the proof. Correctness rests on the Lean kernel and
+    the independent kernels run by Comparator. The informal argument was
+    refereed by a separate AI session, which also checked Bang's theorem for
+    base 2 and the multiplier inequality numerically for small cases. The
+    formal statement was approved by the human maintainer before proving.
+
+alignment:
+  namespace: "Erdos893MersenneDensity"
+  statements:
+    - source: "Divisors of Mersenne numbers under doubling, Theorem B"
+      lean: "Erdos893MersenneDensity.erdos_893_variants_lower_density"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        For every R : ℝ, 0 < Set.lowerDensity {n : ℕ | R * (f n : ℝ) ≤
+        (f (2 * n) : ℝ)}, without the explicit constant of the source.
+
+acknowledgements: >-
+  Mathlib. S. Venkat for the theorem and V. Kovač and F. Luca for the work it
+  builds on. Zakaria Simon (SimonZakaria/erdos-893-lean, Apache-2.0) for the
+  Lean proof of Bang's theorem for base 2. The definitions Erdos893.f,
+  Set.partialDensity and Set.lowerDensity are from
+  google-deepmind/formal-conjectures (Apache-2.0, copyright The Formal
+  Conjectures Authors).

@@ -15,7 +15,7 @@ Submissions go through the form at https://submit.palomar-registry.org/.
 
 ## The statement
 
-For every real $R$, the set of $n$ with $f(2n) \ge R\, f(n)$ has positive lower natural density.
+For every real $R$, the set of $n$ with $f(2n) \ge R\thinspace  f(n)$ has positive lower natural density.
 `Challenge.lean` imports Mathlib only:
 
 ```lean
@@ -58,8 +58,8 @@ Write $w(k) = \tau(2^k - 1)$.
 2. `key`. If $j \mid N$ and $S$ is a set of divisors $d$ of $N$ with $d \nmid j$, $d \ge 2$,
    $d \ne 6$, then the primes $p_d$ are distinct and coprime to $2^j - 1$, so
    $2^{|S|} w(j) \le w(N)$.
-3. `w_mul`, `f_mul`. Taking $S = \{j m' : m' \mid m,\ m' \ne 1\} \setminus \{6\}$ gives
-   $2^{\tau(m)} w(j) \le 4\, w(mj)$, and summing over $k = mj$ gives
+3. `w_mul`, `f_mul`. Taking $S = \lbrace j m' : m' \mid m,\ m' \ne 1\rbrace  \setminus \lbrace 6\rbrace$ gives
+   $2^{\tau(m)} w(j) \le 4\thinspace  w(mj)$, and summing over $k = mj$ gives
    $2^{\tau(m)} f(x) \le 4 f(mx)$.
 4. `f_chain`. With $m = 6^i \le 2^{3i}$ and $\tau(6^i) = (i + 1)^2$,
    $2^{(i+1)^2} f(n) \le 4 f(2^{3i} n)$.
@@ -68,7 +68,7 @@ Write $w(k) = \tau(2^k - 1)$.
    step 4.
 6. `proof`. Choose $\rho$ with $2^\rho > R$. The map $n \mapsto 2^{t(n)} n$ sends
    $[1, b/2^K]$ into the set of good $n$ below $b$, and each fibre has at most $K$ elements.
-   So for $b \ge 2^K$ the proportion of good $n$ below $b$ is at least $1/(K\, 2^{K+1})$.
+   So for $b \ge 2^K$ the proportion of good $n$ below $b$ is at least $1/(K\thinspace  2^{K+1})$.
 
 This repository is a port of [erdos893-mersenne-density-lean](https://github.com/tunaovul/erdos893-mersenne-density-lean) (Lean v4.33.1, built
 against formal-conjectures) to Lean v4.35.0, Mathlib `v4.35.0` alone, and the module system. The
@@ -101,7 +101,7 @@ kernels, and the theorem uses exactly `propext`, `Classical.choice` and `Quot.so
 - S. Venkat, *Divisors of Mersenne numbers under doubling*, hexagonmath.org 2611.00366
   (2026-11-12), [doi:10.5281/zenodo.24148392](https://doi.org/10.5281/zenodo.24148392). It
   proves the multiplier inequality $f(mn) \ge 2^{\tau(m) - 2} f(n)$ and, as its Theorem B, the
-  positive lower density of $\{n : f(2n) > C f(n)\}$, with an explicit constant. This entry formalizes that
+  positive lower density of $\lbrace n : f(2n) > C f(n)\rbrace$, with an explicit constant. This entry formalizes that
   theorem. The preprint describes itself as primarily AI-generated.
 - Lean proofs of the unbounded variant exist, among them
   [SimonZakaria/erdos-893-lean](https://github.com/SimonZakaria/erdos-893-lean), whose proof of
